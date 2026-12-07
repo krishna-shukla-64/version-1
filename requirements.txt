@@ -1,0 +1,18 @@
+# EDITH v1.0 dependencies (Python 3.11+)
+
+# Web Server
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+python-multipart>=0.0.18
+
+# Config
+python-dotenv>=1.0.1
+pydantic-settings>=2.6.0
+
+# Voice (Groq Whisper speech-to-text also uses the groq package below)
+edge-tts>=7.3.1
+
+# AI SDKs
+google-genai>=1.50.0
+groq>=0.30.0
+openai>=1.60.0

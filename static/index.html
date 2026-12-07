@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0b0f17">
+  <meta name="description" content="Personal AI companion, mentor, and voice assistant">
+  <title>EDITH</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+
+  <!-- 1. PIN unlock overlay: app.js hides it once the PIN is accepted -->
+  <div id="pin-overlay" role="dialog" aria-modal="true" aria-labelledby="pin-title" aria-describedby="pin-subtitle">
+    <form id="pin-form" class="pin-card" novalidate>
+      <h2 id="pin-title">Unlock EDITH</h2>
+      <p id="pin-subtitle">Enter your access PIN to continue.</p>
+      <input id="pin-input" type="password" inputmode="numeric" autocomplete="off"
+             placeholder="Access PIN" aria-label="Access PIN" aria-describedby="pin-error" required>
+      <p id="pin-error" class="pin-error" role="alert"></p>
+      <button id="unlock-btn" type="submit">Unlock</button>
+    </form>
+  </div>
+
+  <div id="app">
+
+    <!-- 2. Top header -->
+    <header class="app-header">
+      <div class="header-title">
+        <h1>EDITH</h1>
+        <span id="status-indicator" class="status-pill" data-state="online" role="status" aria-live="polite">Online</span>
+      </div>
+
+      <div class="header-actions">
+        <button id="voice-toggle" class="icon-btn" type="button" aria-label="Voice auto-play" aria-pressed="true" title="Voice auto-play">
+          <svg class="icon icon-voice-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M11 5 6 9H3v6h3l5 4z"/>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+            <path d="M18.5 5.5a9 9 0 0 1 0 13"/>
+          </svg>
+          <svg class="icon icon-voice-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M11 5 6 9H3v6h3l5 4z"/>
+            <path d="m16 9 6 6"/>
+            <path d="m22 9-6 6"/>
+          </svg>
+        </button>
+
+        <button id="clear-btn" class="icon-btn" type="button" aria-label="Clear chat" title="Clear chat">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M4 7h16"/>
+            <path d="M9 7V4h6v3"/>
+            <path d="m6 7 1 13h10l1-13"/>
+            <path d="M10 11v5M14 11v5"/>
+          </svg>
+        </button>
+
+        <button id="lock-btn" class="icon-btn" type="button" aria-label="Lock or change PIN" title="Lock or change PIN">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <rect x="5" y="11" width="14" height="10" rx="2"/>
+            <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 3. Chat feed -->
+    <main id="chat-container" role="log" aria-live="polite" aria-label="Conversation">
+      <section id="empty-state" class="empty-state">
+        <h2>Hello. I'm EDITH.</h2>
+        <p>Type a message or tap the microphone to talk.</p>
+      </section>
+    </main>
+
+    <!-- 4. Bottom composer bar -->
+    <footer class="composer-bar">
+      <button id="stop-audio-btn" class="stop-audio-btn" type="button" aria-label="Stop audio playback" hidden>
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+          <rect x="6" y="6" width="12" height="12" rx="2"/>
+        </svg>
+        <span>Stop audio</span>
+      </button>
+
+      <form id="composer" class="composer" autocomplete="off">
+        <textarea id="message-input" rows="1" placeholder="Message EDITH" aria-label="Message EDITH" enterkeyhint="send"></textarea>
+        <button id="send-btn" class="send-btn" type="submit" aria-label="Send message">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M12 19V5"/>
+            <path d="m5 12 7-7 7 7"/>
+          </svg>
+        </button>
+      </form>
+
+      <button id="mic-btn" class="mic-btn" type="button" aria-label="Start or stop voice recording" aria-pressed="false">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <rect x="9" y="3" width="6" height="11" rx="3"/>
+          <path d="M5 11a7 7 0 0 0 14 0"/>
+          <path d="M12 18v3"/>
+        </svg>
+      </button>
+    </footer>
+
+  </div>
+
+</body>
+</html>
