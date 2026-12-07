@@ -161,14 +161,28 @@ class LLMClient:
             if message.get("role") not in _VALID_ROLES or not message.get("content"):
                 raise LLMError("The conversation contains an invalid message.")
 
+    def _safe_detail(self, exc: Exception) -> str:
+        """Return the provider's error text for the log, with API keys hidden."""
+        detail = " ".join(str(exc).split())
+        for key in (
+            self.settings.GEMINI_API_KEY,
+            self.settings.GROQ_API_KEY,
+            self.settings.OPENAI_API_KEY,
+        ):
+            if key:
+                detail = detail.replace(key, "[hidden]")
+        return detail[:400]
+
     def _to_llm_error(self, exc: Exception) -> LLMError:
         """Convert an SDK or network exception into a safe, readable error."""
         provider = self.settings.LLM_PROVIDER
         # Groq and OpenAI errors expose `status_code`; google-genai uses `code`.
         status = getattr(exc, "status_code", None) or getattr(exc, "code", None)
         kind = type(exc).__name__
-        # Only the type and status are logged: raw messages may contain secrets.
-        logger.warning("%s request failed (%s, status=%s)", provider, kind, status)
+        logger.warning(
+            "%s request failed (%s, status=%s): %s",
+            provider, kind, status, self._safe_detail(exc),
+        )
 
         if isinstance(exc, asyncio.TimeoutError) or "Timeout" in kind:
             message = "The AI model took too long to respond. Please try again."
